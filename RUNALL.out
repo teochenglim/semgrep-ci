@@ -1,6 +1,6 @@
 
 ══════════════════════════════════════════════════
- ▶  sqli.sh  (/Users/chenglim.teo/code/semgrep-ci/src/)
+ ▶  sqli.sh  (.)
 
 ══════════════════════════════════════════════════
                
@@ -8,7 +8,7 @@
 ┌─────────────┐
 │ Scan Status │
 └─────────────┘
-  Scanning 9 files tracked by git with 47 Code rules:
+  Scanning 24 files tracked by git with 47 Code rules:
                                                                                                                         
   Language   Rules   Files          Origin      Rules                                                                   
  ──────────────────────────        ───────────────────                                                                  
@@ -25,15 +25,16 @@
  • Rules run: 19
  • Targets scanned: 9
  • Parsed lines: ~100.0%
- • No ignore information available
+ • Scan was limited to files tracked by git
+ • For a detailed list of skipped files and lines, run semgrep with the --verbose flag
 Ran 19 rules on 9 files: 1 finding.
                   
                   
 ┌────────────────┐
 │ 1 Code Finding │
 └────────────────┘
-                                                   
-    /Users/chenglim.teo/code/semgrep-ci/src/sqli.py
+               
+    src/sqli.py
     ❯❱ python.django.security.injection.sql.sql-injection-using-db-cursor-execute.sql-injection-db-cursor-execute
           ❰❰ Blocking ❱❱
           User-controlled data from a request is passed to 'execute()'. This could lead to a SQL injection and
@@ -49,7 +50,7 @@ Ran 19 rules on 9 files: 1 finding.
 [run-all] sqli.sh: FINDINGS DETECTED (exit 1)
 
 ══════════════════════════════════════════════════
- ▶  unsanitized-input.sh  (/Users/chenglim.teo/code/semgrep-ci/src/)
+ ▶  unsanitized-input.sh  (.)
 
 ══════════════════════════════════════════════════
                
@@ -57,7 +58,7 @@ Ran 19 rules on 9 files: 1 finding.
 ┌─────────────┐
 │ Scan Status │
 └─────────────┘
-  Scanning 9 files tracked by git with 126 Code rules:
+  Scanning 24 files tracked by git with 126 Code rules:
                                                                                                                         
   Language   Rules   Files          Origin      Rules                                                                   
  ──────────────────────────        ───────────────────                                                                  
@@ -74,15 +75,16 @@ Ran 19 rules on 9 files: 1 finding.
  • Rules run: 126
  • Targets scanned: 9
  • Parsed lines: ~100.0%
- • No ignore information available
+ • Scan was limited to files tracked by git
+ • For a detailed list of skipped files and lines, run semgrep with the --verbose flag
 Ran 126 rules on 9 files: 15 findings.
                     
                     
 ┌──────────────────┐
 │ 15 Code Findings │
 └──────────────────┘
-                                                       
-    /Users/chenglim.teo/code/semgrep-ci/src/ai_agent.py
+                   
+    src/ai_agent.py
     ❯❱ gitlab.bandit.B307
           ❰❰ Blocking ❱❱
           The application was found calling the `eval` function with non-literal data. If the variable        
@@ -113,8 +115,8 @@ Ran 126 rules on 9 files: 15 findings.
           Details: https://sg.run/ZvrD                                                                     
                                                                                                            
            11┆ eval(resp.choices[0].message.content)              # llm05: eval on LLM output
-                                                              
-    /Users/chenglim.teo/code/semgrep-ci/src/output_encoding.ts
+                          
+    src/output_encoding.ts
     ❯❱ javascript.express.security.audit.xss.direct-response-write.direct-response-write
           ❰❰ Blocking ❱❱
           Detected directly writing to a Response object from user-defined input. This bypasses any HTML      
@@ -141,8 +143,8 @@ Ran 126 rules on 9 files: 15 findings.
           Details: https://sg.run/EpoP                                                                       
                                                                                                              
            14┆ res.redirect(next)
-                                                   
-    /Users/chenglim.teo/code/semgrep-ci/src/sqli.py
+               
+    src/sqli.py
     ❯❱ python.lang.security.audit.formatted-sql-query.formatted-sql-query
           ❰❰ Blocking ❱❱
           Detected possible formatted SQL query. Use parameterized queries instead.
@@ -189,8 +191,8 @@ Ran 126 rules on 9 files: 15 findings.
           Details: https://sg.run/EkWw                                             
                                                                                    
            27┆ cur.execute("SELECT * FROM products WHERE name LIKE '%{}%'".format(keyword))
-                                                                
-    /Users/chenglim.teo/code/semgrep-ci/src/unsanitized_input.py
+                            
+    src/unsanitized_input.py
     ❯❱ gitlab.bandit.B404
           ❰❰ Blocking ❱❱
           Consider possible security implications associated with subprocess module.
@@ -226,8 +228,8 @@ Ran 126 rules on 9 files: 15 findings.
            ▶▶┆ Autofix ▶ False
            10┆ subprocess.call(f"cat /data/{path}", shell=True)       # cmd injection: shell=True +
                f-string                                                                            
-                                                          
-    /Users/chenglim.teo/code/semgrep-ci/src/weak_crypto.py
+                      
+    src/weak_crypto.py
     ❯❱ gitlab.bandit.B303-1
           ❰❰ Blocking ❱❱
           The application was found using an insecure or risky digest or signature algorithm. MD2, MD4,  MD5  
@@ -278,7 +280,7 @@ Ran 126 rules on 9 files: 15 findings.
 [run-all] unsanitized-input.sh: FINDINGS DETECTED (exit 1)
 
 ══════════════════════════════════════════════════
- ▶  output-encoding.sh  (/Users/chenglim.teo/code/semgrep-ci/src/)
+ ▶  output-encoding.sh  (.)
 
 ══════════════════════════════════════════════════
                
@@ -286,7 +288,7 @@ Ran 126 rules on 9 files: 15 findings.
 ┌─────────────┐
 │ Scan Status │
 └─────────────┘
-  Scanning 9 files tracked by git with 35 Code rules:
+  Scanning 24 files tracked by git with 35 Code rules:
                                                                                                                         
   Language   Rules   Files          Origin      Rules                                                                   
  ──────────────────────────        ───────────────────                                                                  
@@ -303,15 +305,16 @@ Ran 126 rules on 9 files: 15 findings.
  • Rules run: 20
  • Targets scanned: 9
  • Parsed lines: ~100.0%
- • No ignore information available
+ • Scan was limited to files tracked by git
+ • For a detailed list of skipped files and lines, run semgrep with the --verbose flag
 Ran 20 rules on 9 files: 2 findings.
                    
                    
 ┌─────────────────┐
 │ 2 Code Findings │
 └─────────────────┘
-                                                              
-    /Users/chenglim.teo/code/semgrep-ci/src/output_encoding.ts
+                          
+    src/output_encoding.ts
     ❯❱ javascript.express.security.audit.xss.direct-response-write.direct-response-write
           ❰❰ Blocking ❱❱
           Detected directly writing to a Response object from user-defined input. This bypasses any HTML      
@@ -333,7 +336,7 @@ Ran 20 rules on 9 files: 2 findings.
 [run-all] output-encoding.sh: FINDINGS DETECTED (exit 1)
 
 ══════════════════════════════════════════════════
- ▶  ai-agent-exec.sh  (/Users/chenglim.teo/code/semgrep-ci/src/)
+ ▶  ai-agent-exec.sh  (.)
 
 ══════════════════════════════════════════════════
                
@@ -341,7 +344,7 @@ Ran 20 rules on 9 files: 2 findings.
 ┌─────────────┐
 │ Scan Status │
 └─────────────┘
-  Scanning 9 files tracked by git with 1 Code rule:
+  Scanning 24 files tracked by git with 1 Code rule:
   Scanning 6 files.
                 
                 
@@ -353,15 +356,16 @@ Ran 20 rules on 9 files: 2 findings.
  • Rules run: 1
  • Targets scanned: 6
  • Parsed lines: ~100.0%
- • No ignore information available
+ • Scan was limited to files tracked by git
+ • For a detailed list of skipped files and lines, run semgrep with the --verbose flag
 Ran 1 rule on 6 files: 1 finding.
                   
                   
 ┌────────────────┐
 │ 1 Code Finding │
 └────────────────┘
-                                                       
-    /Users/chenglim.teo/code/semgrep-ci/src/ai_agent.py
+                   
+    src/ai_agent.py
    ❯❯❱ semgrep.rules.eval-on-llm-response
           ❰❰ Blocking ❱❱
           LLM API response passed to eval() — OWASP LLM05 (Improper Output Handling). An adversarial prompt   
@@ -373,7 +377,7 @@ Ran 1 rule on 6 files: 1 finding.
 [run-all] ai-agent-exec.sh: FINDINGS DETECTED (exit 1)
 
 ══════════════════════════════════════════════════
- ▶  secrets.sh  (/Users/chenglim.teo/code/semgrep-ci/src/)
+ ▶  secrets.sh  (.)
 
 ══════════════════════════════════════════════════
                
@@ -381,13 +385,14 @@ Ran 1 rule on 6 files: 1 finding.
 ┌─────────────┐
 │ Scan Status │
 └─────────────┘
-  Scanning 9 files tracked by git with 51 Code rules:
+  Scanning 24 files tracked by git with 51 Code rules:
                                                                                                                         
   Language      Rules   Files          Origin      Rules                                                                
  ─────────────────────────────        ───────────────────                                                               
-  <multilang>      36       9          Community      51                                                                
+  <multilang>      36      24          Community      51                                                                
   python            1       6                                                                                           
   ts                5       3                                                                                           
+  yaml              1       1                                                                                           
                                                                                                                         
                 
                 
@@ -396,18 +401,19 @@ Ran 1 rule on 6 files: 1 finding.
 └──────────────┘
 ✅ Scan completed successfully.
  • Findings: 3 (3 blocking)
- • Rules run: 42
- • Targets scanned: 9
+ • Rules run: 43
+ • Targets scanned: 24
  • Parsed lines: ~100.0%
- • No ignore information available
-Ran 42 rules on 9 files: 3 findings.
+ • Scan was limited to files tracked by git
+ • For a detailed list of skipped files and lines, run semgrep with the --verbose flag
+Ran 43 rules on 24 files: 3 findings.
                    
                    
 ┌─────────────────┐
 │ 3 Code Findings │
 └─────────────────┘
-                                                       
-    /Users/chenglim.teo/code/semgrep-ci/src/jwt_vuln.ts
+                   
+    src/jwt_vuln.ts
     ❯❱ javascript.jsonwebtoken.security.jwt-hardcode.hardcoded-jwt-secret
           ❰❰ Blocking ❱❱
           A hard-coded credential was detected. It is not recommended to store credentials in source-code, as
@@ -419,8 +425,8 @@ Ran 42 rules on 9 files: 3 findings.
             7┆ return jwt.verify(token, '', { algorithms: [] })
             ⋮┆----------------------------------------
            12┆ return jwt.sign(payload, SECRET)
-                                                      
-    /Users/chenglim.teo/code/semgrep-ci/src/secrets.py
+                  
+    src/secrets.py
     ❯❱ python.boto3.security.hardcoded-token.hardcoded-token
           ❰❰ Blocking ❱❱
           A hard-coded credential was detected. It is not recommended to store credentials in source-code, as
@@ -438,7 +444,7 @@ Ran 42 rules on 9 files: 3 findings.
 [run-all] secrets.sh: FINDINGS DETECTED (exit 1)
 
 ══════════════════════════════════════════════════
- ▶  weak-crypto.sh  (/Users/chenglim.teo/code/semgrep-ci/src/)
+ ▶  weak-crypto.sh  (.)
 
 ══════════════════════════════════════════════════
                
@@ -446,7 +452,7 @@ Ran 42 rules on 9 files: 3 findings.
 ┌─────────────┐
 │ Scan Status │
 └─────────────┘
-  Scanning 9 files tracked by git with 90 Code rules:
+  Scanning 24 files tracked by git with 90 Code rules:
   Scanning 6 files with 90 python rules.
                 
                 
@@ -458,15 +464,16 @@ Ran 42 rules on 9 files: 3 findings.
  • Rules run: 90
  • Targets scanned: 6
  • Parsed lines: ~100.0%
- • No ignore information available
+ • Scan was limited to files tracked by git
+ • For a detailed list of skipped files and lines, run semgrep with the --verbose flag
 Ran 90 rules on 6 files: 12 findings.
                     
                     
 ┌──────────────────┐
 │ 12 Code Findings │
 └──────────────────┘
-                                                       
-    /Users/chenglim.teo/code/semgrep-ci/src/ai_agent.py
+                   
+    src/ai_agent.py
     ❯❱ gitlab.bandit.B307
           ❰❰ Blocking ❱❱
           The application was found calling the `eval` function with non-literal data. If the variable        
@@ -497,8 +504,8 @@ Ran 90 rules on 6 files: 12 findings.
           Details: https://sg.run/ZvrD                                                                     
                                                                                                            
            11┆ eval(resp.choices[0].message.content)              # llm05: eval on LLM output
-                                                   
-    /Users/chenglim.teo/code/semgrep-ci/src/sqli.py
+               
+    src/sqli.py
     ❯❱ python.lang.security.audit.formatted-sql-query.formatted-sql-query
           ❰❰ Blocking ❱❱
           Detected possible formatted SQL query. Use parameterized queries instead.
@@ -545,8 +552,8 @@ Ran 90 rules on 6 files: 12 findings.
           Details: https://sg.run/EkWw                                             
                                                                                    
            27┆ cur.execute("SELECT * FROM products WHERE name LIKE '%{}%'".format(keyword))
-                                                                
-    /Users/chenglim.teo/code/semgrep-ci/src/unsanitized_input.py
+                            
+    src/unsanitized_input.py
     ❯❱ gitlab.bandit.B404
           ❰❰ Blocking ❱❱
           Consider possible security implications associated with subprocess module.
@@ -582,8 +589,8 @@ Ran 90 rules on 6 files: 12 findings.
            ▶▶┆ Autofix ▶ False
            10┆ subprocess.call(f"cat /data/{path}", shell=True)       # cmd injection: shell=True +
                f-string                                                                            
-                                                          
-    /Users/chenglim.teo/code/semgrep-ci/src/weak_crypto.py
+                      
+    src/weak_crypto.py
     ❯❱ gitlab.bandit.B303-1
           ❰❰ Blocking ❱❱
           The application was found using an insecure or risky digest or signature algorithm. MD2, MD4,  MD5  
@@ -634,7 +641,7 @@ Ran 90 rules on 6 files: 12 findings.
 [run-all] weak-crypto.sh: FINDINGS DETECTED (exit 1)
 
 ══════════════════════════════════════════════════
- ▶  jwt.sh  (/Users/chenglim.teo/code/semgrep-ci/src/)
+ ▶  jwt.sh  (.)
 
 ══════════════════════════════════════════════════
                
@@ -642,7 +649,7 @@ Ran 90 rules on 6 files: 12 findings.
 ┌─────────────┐
 │ Scan Status │
 └─────────────┘
-  Scanning 9 files tracked by git with 16 Code rules:
+  Scanning 24 files tracked by git with 16 Code rules:
                                                                                                                         
   Language   Rules   Files          Origin      Rules                                                                   
  ──────────────────────────        ───────────────────                                                                  
@@ -659,15 +666,16 @@ Ran 90 rules on 6 files: 12 findings.
  • Rules run: 9
  • Targets scanned: 9
  • Parsed lines: ~100.0%
- • No ignore information available
+ • Scan was limited to files tracked by git
+ • For a detailed list of skipped files and lines, run semgrep with the --verbose flag
 Ran 9 rules on 9 files: 2 findings.
                    
                    
 ┌─────────────────┐
 │ 2 Code Findings │
 └─────────────────┘
-                                                       
-    /Users/chenglim.teo/code/semgrep-ci/src/jwt_vuln.ts
+                   
+    src/jwt_vuln.ts
     ❯❱ javascript.jsonwebtoken.security.jwt-hardcode.hardcoded-jwt-secret
           ❰❰ Blocking ❱❱
           A hard-coded credential was detected. It is not recommended to store credentials in source-code, as
@@ -683,7 +691,7 @@ Ran 9 rules on 9 files: 2 findings.
 [run-all] jwt.sh: FINDINGS DETECTED (exit 1)
 
 ══════════════════════════════════════════════════
- ▶  sensitive-logging.sh  (/Users/chenglim.teo/code/semgrep-ci/src/)
+ ▶  sensitive-logging.sh  (.)
 
 ══════════════════════════════════════════════════
                
@@ -691,7 +699,7 @@ Ran 9 rules on 9 files: 2 findings.
 ┌─────────────┐
 │ Scan Status │
 └─────────────┘
-  Scanning 9 files tracked by git with 90 Code rules:
+  Scanning 24 files tracked by git with 90 Code rules:
   Scanning 6 files with 90 python rules.
                 
                 
@@ -703,15 +711,16 @@ Ran 9 rules on 9 files: 2 findings.
  • Rules run: 90
  • Targets scanned: 6
  • Parsed lines: ~100.0%
- • No ignore information available
+ • Scan was limited to files tracked by git
+ • For a detailed list of skipped files and lines, run semgrep with the --verbose flag
 Ran 90 rules on 6 files: 12 findings.
                     
                     
 ┌──────────────────┐
 │ 12 Code Findings │
 └──────────────────┘
-                                                       
-    /Users/chenglim.teo/code/semgrep-ci/src/ai_agent.py
+                   
+    src/ai_agent.py
     ❯❱ gitlab.bandit.B307
           ❰❰ Blocking ❱❱
           The application was found calling the `eval` function with non-literal data. If the variable        
@@ -742,8 +751,8 @@ Ran 90 rules on 6 files: 12 findings.
           Details: https://sg.run/ZvrD                                                                     
                                                                                                            
            11┆ eval(resp.choices[0].message.content)              # llm05: eval on LLM output
-                                                   
-    /Users/chenglim.teo/code/semgrep-ci/src/sqli.py
+               
+    src/sqli.py
     ❯❱ python.lang.security.audit.formatted-sql-query.formatted-sql-query
           ❰❰ Blocking ❱❱
           Detected possible formatted SQL query. Use parameterized queries instead.
@@ -790,8 +799,8 @@ Ran 90 rules on 6 files: 12 findings.
           Details: https://sg.run/EkWw                                             
                                                                                    
            27┆ cur.execute("SELECT * FROM products WHERE name LIKE '%{}%'".format(keyword))
-                                                                
-    /Users/chenglim.teo/code/semgrep-ci/src/unsanitized_input.py
+                            
+    src/unsanitized_input.py
     ❯❱ gitlab.bandit.B404
           ❰❰ Blocking ❱❱
           Consider possible security implications associated with subprocess module.
@@ -827,8 +836,8 @@ Ran 90 rules on 6 files: 12 findings.
            ▶▶┆ Autofix ▶ False
            10┆ subprocess.call(f"cat /data/{path}", shell=True)       # cmd injection: shell=True +
                f-string                                                                            
-                                                          
-    /Users/chenglim.teo/code/semgrep-ci/src/weak_crypto.py
+                      
+    src/weak_crypto.py
     ❯❱ gitlab.bandit.B303-1
           ❰❰ Blocking ❱❱
           The application was found using an insecure or risky digest or signature algorithm. MD2, MD4,  MD5  
@@ -879,12 +888,280 @@ Ran 90 rules on 6 files: 12 findings.
 [run-all] sensitive-logging.sh: FINDINGS DETECTED (exit 1)
 
 ══════════════════════════════════════════════════
+ ▶  owasp-top-ten.sh  (.)
+
+══════════════════════════════════════════════════
+               
+               
+┌─────────────┐
+│ Scan Status │
+└─────────────┘
+  Scanning 24 files tracked by git with 544 Code rules:
+                                                                                                                        
+  Language      Rules   Files          Origin      Rules                                                                
+ ─────────────────────────────        ───────────────────                                                               
+  <multilang>       5      24          Community     544                                                                
+  bash              1      11                                                                                           
+  python          147       6                                                                                           
+  ts               71       3                                                                                           
+  yaml             19       1                                                                                           
+                                                                                                                        
+                
+                
+┌──────────────┐
+│ Scan Summary │
+└──────────────┘
+✅ Scan completed successfully.
+ • Findings: 13 (13 blocking)
+ • Rules run: 243
+ • Targets scanned: 24
+ • Parsed lines: ~100.0%
+ • Scan was limited to files tracked by git
+ • For a detailed list of skipped files and lines, run semgrep with the --verbose flag
+Ran 243 rules on 24 files: 13 findings.
+                    
+                    
+┌──────────────────┐
+│ 13 Code Findings │
+└──────────────────┘
+                   
+    src/jwt_vuln.ts
+    ❯❱ javascript.jsonwebtoken.security.jwt-hardcode.hardcoded-jwt-secret
+          ❰❰ Blocking ❱❱
+          A hard-coded credential was detected. It is not recommended to store credentials in source-code, as
+          this risks secrets being leaked and used by either an internal or external malicious adversary. It 
+          is recommended to use environment variables to securely provide credentials or retrieve credentials
+          from a secure vault or HSM (Hardware Security Module).                                             
+          Details: https://sg.run/4xN9                                                                       
+                                                                                                             
+            7┆ return jwt.verify(token, '', { algorithms: [] })
+            ⋮┆----------------------------------------
+           12┆ return jwt.sign(payload, SECRET)
+                          
+    src/output_encoding.ts
+    ❯❱ javascript.express.security.audit.xss.direct-response-write.direct-response-write
+          ❰❰ Blocking ❱❱
+          Detected directly writing to a Response object from user-defined input. This bypasses any HTML      
+          escaping and may expose your application to a Cross-Site-scripting (XSS) vulnerability. Instead, use
+          'resp.render()' to render safely escaped HTML.                                                      
+          Details: https://sg.run/vzGl                                                                        
+                                                                                                              
+            8┆ res.send(`<p>Results for: ${q}</p>`)
+   
+    ❯❱ javascript.express.security.injection.raw-html-format.raw-html-format
+          ❰❰ Blocking ❱❱
+          User data flows into the host portion of this manually-constructed HTML. This can introduce a Cross-
+          Site-Scripting (XSS) vulnerability if this comes from user-provided input. Consider using a         
+          sanitization library such as DOMPurify to sanitize the HTML within.                                 
+          Details: https://sg.run/5DO3                                                                        
+                                                                                                              
+            8┆ res.send(`<p>Results for: ${q}</p>`)
+   
+    ❯❱ javascript.express.security.audit.express-open-redirect.express-open-redirect
+          ❰❰ Blocking ❱❱
+          The application redirects to a URL specified by user-supplied input `req` that is not validated.   
+          This could redirect users to malicious locations. Consider using an allow-list approach to validate
+          URLs, or warn users they are being redirected to a third-party website.                            
+          Details: https://sg.run/EpoP                                                                       
+                                                                                                             
+           14┆ res.redirect(next)
+                  
+    src/secrets.py
+    ❯❱ python.boto3.security.hardcoded-token.hardcoded-token
+          ❰❰ Blocking ❱❱
+          A hard-coded credential was detected. It is not recommended to store credentials in source-code, as
+          this risks secrets being leaked and used by either an internal or external malicious adversary. It 
+          is recommended to use environment variables to securely provide credentials or retrieve credentials
+          from a secure vault or HSM (Hardware Security Module).                                             
+          Details: https://sg.run/LwQ6                                                                       
+                                                                                                             
+            7┆ client = boto3.client(
+            8┆     "s3",
+            9┆     aws_access_key_id=AWS_ACCESS_KEY_ID,
+           10┆     aws_secret_access_key=AWS_SECRET_ACCESS_KEY,
+           11┆ )
+                            
+    src/sensitive_logging.py
+    ❯❱ python.lang.security.audit.logging.logger-credential-leak.python-logger-credential-disclosure
+          ❰❰ Blocking ❱❱
+          Detected a python logger call with a potential hardcoded secret "login attempt user=%s password=%s"
+          being logged. This may lead to secret credentials being exposed. Make sure that the logger is not  
+          logging  sensitive information.                                                                    
+          Details: https://sg.run/ydNx                                                                       
+                                                                                                             
+            7┆ logger.info("login attempt user=%s password=%s", username, password)  # logging: password
+               in log                                                                                   
+            ⋮┆----------------------------------------
+    ❯❱ python.lang.security.audit.logging.logger-credential-leak.python-logger-credential-disclosure
+          ❰❰ Blocking ❱❱
+          Detected a python logger call with a potential hardcoded secret "stored token=%s for user=%d" being
+          logged. This may lead to secret credentials being exposed. Make sure that the logger is not logging
+          sensitive information.                                                                             
+          Details: https://sg.run/ydNx                                                                       
+                                                                                                             
+           12┆ logger.debug("stored token=%s for user=%d", token, user_id)           # logging: token in
+               log                                                                                      
+               
+    src/sqli.py
+    ❯❱ python.django.security.injection.sql.sql-injection-using-db-cursor-execute.sql-injection-db-cursor-execute
+          ❰❰ Blocking ❱❱
+          User-controlled data from a request is passed to 'execute()'. This could lead to a SQL injection and
+          therefore protected information could be leaked. Instead, use django's QuerySets, which are built   
+          with query parameterization and therefore not vulnerable to sql injection. For example, you could   
+          use `Entry.objects.filter(date=2006)`.                                                              
+          Details: https://sg.run/qx7y                                                                        
+                                                                                                              
+           11┆ name = request.args.get("name", "")
+           12┆ cur = sqlite3.connect("app.db").cursor()
+           13┆ cur.execute(f"SELECT * FROM users WHERE name = '{name}'")
+   
+   ❯❯❱ python.flask.security.injection.tainted-sql-string.tainted-sql-string
+          ❰❰ Blocking ❱❱
+          Detected user input used to manually construct a SQL string. This is usually bad practice because 
+          manual construction could accidentally result in a SQL injection. An attacker could use a SQL     
+          injection to steal or modify contents of the database. Instead, use a parameterized query which is
+          available by default in most database engines. Alternatively, consider using an object-relational 
+          mapper (ORM) such as SQLAlchemy which will protect your queries.                                  
+          Details: https://sg.run/JxZj                                                                      
+                                                                                                            
+           13┆ cur.execute(f"SELECT * FROM users WHERE name = '{name}'")
+                            
+    src/unsanitized_input.py
+   ❯❯❱ python.lang.security.audit.subprocess-shell-true.subprocess-shell-true
+          ❰❰ Blocking ❱❱
+          Found 'subprocess' function 'call' with 'shell=True'. This is dangerous because this call will spawn
+          the command using a shell process. Doing so propagates current shell settings and variables, which  
+          makes it much easier for a malicious actor to execute commands. Use 'shell=False' instead.          
+          Details: https://sg.run/J92w                                                                        
+                                                                                                              
+           ▶▶┆ Autofix ▶ False
+           10┆ subprocess.call(f"cat /data/{path}", shell=True)       # cmd injection: shell=True +
+               f-string                                                                            
+                      
+    src/weak_crypto.py
+    ❯❱ python.lang.security.insecure-hash-algorithms-md5.insecure-hash-algorithm-md5
+          ❰❰ Blocking ❱❱
+          Detected MD5 hash algorithm which is considered insecure. MD5 is not collision resistant and is
+          therefore not suitable as a cryptographic signature. Use SHA256 or SHA3 instead.               
+          Details: https://sg.run/vYrY                                                                   
+                                                                                                         
+            6┆ return hashlib.md5(password.encode()).hexdigest()  # weak-crypto: MD5 for passwords
+   
+    ❯❱ python.lang.security.audit.md5-used-as-password.md5-used-as-password
+          ❰❰ Blocking ❱❱
+          It looks like MD5 is used as a password hash. MD5 is not considered a secure password hash because  
+          it can be cracked by an attacker in a short amount of time. Use a suitable password hashing function
+          such as scrypt. You can use `hashlib.scrypt`.                                                       
+          Details: https://sg.run/5DwD                                                                        
+                                                                                                              
+            6┆ return hashlib.md5(password.encode()).hexdigest()  # weak-crypto: MD5 for passwords
+
+[run-all] owasp-top-ten.sh: FINDINGS DETECTED (exit 1)
+
+══════════════════════════════════════════════════
+ ▶  security-audit.sh  (.)
+
+══════════════════════════════════════════════════
+               
+               
+┌─────────────┐
+│ Scan Status │
+└─────────────┘
+  Scanning 24 files tracked by git with 225 Code rules:
+                                                                                                                        
+  Language      Rules   Files          Origin      Rules                                                                
+ ─────────────────────────────        ───────────────────                                                               
+  <multilang>       2      24          Community     225                                                                
+  python           77       6                                                                                           
+  ts               20       3                                                                                           
+                                                                                                                        
+                
+                
+┌──────────────┐
+│ Scan Summary │
+└──────────────┘
+✅ Scan completed successfully.
+ • Findings: 6 (6 blocking)
+ • Rules run: 99
+ • Targets scanned: 24
+ • Parsed lines: ~100.0%
+ • Scan was limited to files tracked by git
+ • For a detailed list of skipped files and lines, run semgrep with the --verbose flag
+Ran 99 rules on 24 files: 6 findings.
+                   
+                   
+┌─────────────────┐
+│ 6 Code Findings │
+└─────────────────┘
+                   
+    src/ai_agent.py
+    ❯❱ python.lang.security.audit.eval-detected.eval-detected
+          ❰❰ Blocking ❱❱
+          Detected the use of eval(). eval() can be dangerous if used to evaluate dynamic content. If this 
+          content can be input from outside the program, this may be a code injection vulnerability. Ensure
+          evaluated content is not definable by external sources.                                          
+          Details: https://sg.run/ZvrD                                                                     
+                                                                                                           
+           11┆ eval(resp.choices[0].message.content)              # llm05: eval on LLM output
+                   
+    src/jwt_vuln.ts
+    ❯❱ javascript.jsonwebtoken.security.jwt-hardcode.hardcoded-jwt-secret
+          ❰❰ Blocking ❱❱
+          A hard-coded credential was detected. It is not recommended to store credentials in source-code, as
+          this risks secrets being leaked and used by either an internal or external malicious adversary. It 
+          is recommended to use environment variables to securely provide credentials or retrieve credentials
+          from a secure vault or HSM (Hardware Security Module).                                             
+          Details: https://sg.run/4xN9                                                                       
+                                                                                                             
+            7┆ return jwt.verify(token, '', { algorithms: [] })
+            ⋮┆----------------------------------------
+           12┆ return jwt.sign(payload, SECRET)
+                          
+    src/output_encoding.ts
+    ❯❱ javascript.express.security.audit.possible-user-input-redirect.unknown-value-in-redirect
+          ❰❰ Blocking ❱❱
+          It looks like 'next' is read from user input and it is used to as a redirect. Ensure 'next' is not
+          externally controlled, otherwise this is an open redirect.                                        
+          Details: https://sg.run/OPv2                                                                      
+                                                                                                            
+           14┆ res.redirect(next)
+                  
+    src/secrets.py
+    ❯❱ python.boto3.security.hardcoded-token.hardcoded-token
+          ❰❰ Blocking ❱❱
+          A hard-coded credential was detected. It is not recommended to store credentials in source-code, as
+          this risks secrets being leaked and used by either an internal or external malicious adversary. It 
+          is recommended to use environment variables to securely provide credentials or retrieve credentials
+          from a secure vault or HSM (Hardware Security Module).                                             
+          Details: https://sg.run/LwQ6                                                                       
+                                                                                                             
+            7┆ client = boto3.client(
+            8┆     "s3",
+            9┆     aws_access_key_id=AWS_ACCESS_KEY_ID,
+           10┆     aws_secret_access_key=AWS_SECRET_ACCESS_KEY,
+           11┆ )
+                            
+    src/unsanitized_input.py
+   ❯❯❱ python.lang.security.audit.subprocess-shell-true.subprocess-shell-true
+          ❰❰ Blocking ❱❱
+          Found 'subprocess' function 'call' with 'shell=True'. This is dangerous because this call will spawn
+          the command using a shell process. Doing so propagates current shell settings and variables, which  
+          makes it much easier for a malicious actor to execute commands. Use 'shell=False' instead.          
+          Details: https://sg.run/J92w                                                                        
+                                                                                                              
+           ▶▶┆ Autofix ▶ False
+           10┆ subprocess.call(f"cat /data/{path}", shell=True)       # cmd injection: shell=True +
+               f-string                                                                            
+
+[run-all] security-audit.sh: FINDINGS DETECTED (exit 1)
+
+══════════════════════════════════════════════════
 
  Security Gate Summary
  ─────────────────────
- Scans run    : 8
+ Scans run    : 10
  Skipped      : 0
- With findings: 8
+ With findings: 10
 
- RESULT: FAILED — 8 scan(s) reported security findings.
+ RESULT: FAILED — 10 scan(s) reported security findings.
  Review the output above and fix before merging.

@@ -51,13 +51,15 @@ run_scan secrets.sh
 run_scan weak-crypto.sh
 run_scan jwt.sh
 run_scan sensitive-logging.sh
+run_scan owasp-top-ten.sh
+run_scan security-audit.sh
 
 # ── Summary ───────────────────────────────────────────────────────────────────
 hr
 echo ""
 echo " Security Gate Summary"
 echo " ─────────────────────"
-echo " Scans run    : $((8 - SKIPPED))"
+echo " Scans run    : $((10 - SKIPPED))"
 echo " Skipped      : ${SKIPPED}"
 echo " With findings: ${FAILURES}"
 echo ""
