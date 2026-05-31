@@ -1,0 +1,13 @@
+rules:
+  - id: eval-on-llm-response
+    message: >
+      LLM API response passed to eval() — OWASP LLM05 (Improper Output Handling).
+      An adversarial prompt can execute arbitrary Python code.
+      Fix: dispatch to a validated function allow-list; never eval() AI output.
+    severity: ERROR
+    languages: [python]
+    pattern: eval($RESP.choices[0].message.content)
+    metadata:
+      category: security
+      owasp-llm: "LLM05: Improper Output Handling"
+      cwe: "CWE-94: Code Injection"

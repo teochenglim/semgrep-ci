@@ -1,0 +1,890 @@
+
+══════════════════════════════════════════════════
+ ▶  sqli.sh  (/Users/chenglim.teo/code/semgrep-ci/src/)
+
+══════════════════════════════════════════════════
+               
+               
+┌─────────────┐
+│ Scan Status │
+└─────────────┘
+  Scanning 9 files tracked by git with 47 Code rules:
+                                                                                                                        
+  Language   Rules   Files          Origin      Rules                                                                   
+ ──────────────────────────        ───────────────────                                                                  
+  python        13       6          Community      47                                                                   
+  ts             6       3                                                                                              
+                                                                                                                        
+                
+                
+┌──────────────┐
+│ Scan Summary │
+└──────────────┘
+✅ Scan completed successfully.
+ • Findings: 1 (1 blocking)
+ • Rules run: 19
+ • Targets scanned: 9
+ • Parsed lines: ~100.0%
+ • No ignore information available
+Ran 19 rules on 9 files: 1 finding.
+                  
+                  
+┌────────────────┐
+│ 1 Code Finding │
+└────────────────┘
+                                                   
+    /Users/chenglim.teo/code/semgrep-ci/src/sqli.py
+    ❯❱ python.django.security.injection.sql.sql-injection-using-db-cursor-execute.sql-injection-db-cursor-execute
+          ❰❰ Blocking ❱❱
+          User-controlled data from a request is passed to 'execute()'. This could lead to a SQL injection and
+          therefore protected information could be leaked. Instead, use django's QuerySets, which are built   
+          with query parameterization and therefore not vulnerable to sql injection. For example, you could   
+          use `Entry.objects.filter(date=2006)`.                                                              
+          Details: https://sg.run/qx7y                                                                        
+                                                                                                              
+           11┆ name = request.args.get("name", "")
+           12┆ cur = sqlite3.connect("app.db").cursor()
+           13┆ cur.execute(f"SELECT * FROM users WHERE name = '{name}'")
+
+[run-all] sqli.sh: FINDINGS DETECTED (exit 1)
+
+══════════════════════════════════════════════════
+ ▶  unsanitized-input.sh  (/Users/chenglim.teo/code/semgrep-ci/src/)
+
+══════════════════════════════════════════════════
+               
+               
+┌─────────────┐
+│ Scan Status │
+└─────────────┘
+  Scanning 9 files tracked by git with 126 Code rules:
+                                                                                                                        
+  Language   Rules   Files          Origin      Rules                                                                   
+ ──────────────────────────        ───────────────────                                                                  
+  python        90       6          Community     126                                                                   
+  ts            36       3                                                                                              
+                                                                                                                        
+                
+                
+┌──────────────┐
+│ Scan Summary │
+└──────────────┘
+✅ Scan completed successfully.
+ • Findings: 15 (15 blocking)
+ • Rules run: 126
+ • Targets scanned: 9
+ • Parsed lines: ~100.0%
+ • No ignore information available
+Ran 126 rules on 9 files: 15 findings.
+                    
+                    
+┌──────────────────┐
+│ 15 Code Findings │
+└──────────────────┘
+                                                       
+    /Users/chenglim.teo/code/semgrep-ci/src/ai_agent.py
+    ❯❱ gitlab.bandit.B307
+          ❰❰ Blocking ❱❱
+          The application was found calling the `eval` function with non-literal data. If the variable        
+          contains  user-controlled data, either partially or fully, an adversary could compromise the entire 
+          system by  executing arbitrary Python code.                                                         
+                                                                                                              
+          To remediate this issue, remove all calls to `eval` and consider alternative methods for executing  
+          the necessary business logic. There is almost no safe method of calling `eval` with user-supplied   
+          input.                                                                                              
+                                                                                                              
+          If the application only needs to convert strings into objects, consider using `json.loads`. In  some
+          cases `ast.literal_eval` is recommended, but this should be avoided as it can still suffer  from    
+          other issues such as the ability for malicious code to crash the python interpreter or application. 
+                                                                                                              
+          Example using `json.loads`` to load in arbitrary data to create data structures: ``` # User supplied
+          data as a blob of JSON user_supplied_data = """{"user": "test", "metadata": [1,2,3]}""" # Load the  
+          JSON user_object = json.loads(user_supplied_data) # Manually add protected properties _after_       
+          loading, never before user_object["is_admin"] = False # Work with the object ```                    
+          Details: https://sg.run/J3WP                                                                        
+                                                                                                              
+           11┆ eval(resp.choices[0].message.content)              # llm05: eval on LLM output
+   
+    ❯❱ python.lang.security.audit.eval-detected.eval-detected
+          ❰❰ Blocking ❱❱
+          Detected the use of eval(). eval() can be dangerous if used to evaluate dynamic content. If this 
+          content can be input from outside the program, this may be a code injection vulnerability. Ensure
+          evaluated content is not definable by external sources.                                          
+          Details: https://sg.run/ZvrD                                                                     
+                                                                                                           
+           11┆ eval(resp.choices[0].message.content)              # llm05: eval on LLM output
+                                                              
+    /Users/chenglim.teo/code/semgrep-ci/src/output_encoding.ts
+    ❯❱ javascript.express.security.audit.xss.direct-response-write.direct-response-write
+          ❰❰ Blocking ❱❱
+          Detected directly writing to a Response object from user-defined input. This bypasses any HTML      
+          escaping and may expose your application to a Cross-Site-scripting (XSS) vulnerability. Instead, use
+          'resp.render()' to render safely escaped HTML.                                                      
+          Details: https://sg.run/vzGl                                                                        
+                                                                                                              
+            8┆ res.send(`<p>Results for: ${q}</p>`)
+   
+    ❯❱ javascript.express.security.injection.raw-html-format.raw-html-format
+          ❰❰ Blocking ❱❱
+          User data flows into the host portion of this manually-constructed HTML. This can introduce a Cross-
+          Site-Scripting (XSS) vulnerability if this comes from user-provided input. Consider using a         
+          sanitization library such as DOMPurify to sanitize the HTML within.                                 
+          Details: https://sg.run/5DO3                                                                        
+                                                                                                              
+            8┆ res.send(`<p>Results for: ${q}</p>`)
+   
+    ❯❱ javascript.express.security.audit.express-open-redirect.express-open-redirect
+          ❰❰ Blocking ❱❱
+          The application redirects to a URL specified by user-supplied input `req` that is not validated.   
+          This could redirect users to malicious locations. Consider using an allow-list approach to validate
+          URLs, or warn users they are being redirected to a third-party website.                            
+          Details: https://sg.run/EpoP                                                                       
+                                                                                                             
+           14┆ res.redirect(next)
+                                                   
+    /Users/chenglim.teo/code/semgrep-ci/src/sqli.py
+    ❯❱ python.lang.security.audit.formatted-sql-query.formatted-sql-query
+          ❰❰ Blocking ❱❱
+          Detected possible formatted SQL query. Use parameterized queries instead.
+          Details: https://sg.run/EkWw                                             
+                                                                                   
+           13┆ cur.execute(f"SELECT * FROM users WHERE name = '{name}'")
+            ⋮┆----------------------------------------
+           20┆ cur.execute(f"SELECT * FROM users WHERE name = '{name}'")
+   
+    ❯❱ gitlab.bandit.B608
+          ❰❰ Blocking ❱❱
+          SQL Injection is a critical vulnerability that can lead to data or system compromise. By dynamically
+          generating SQL query strings, user input may be able to influence the logic of the SQL statement.   
+          This could lead to an adversary accessing information they should not have access to, or in some    
+          circumstances, being able to execute OS functionality or code.                                      
+                                                                                                              
+          Replace all dynamically generated SQL queries with parameterized queries. In situations where       
+          dynamic queries must be created, never use direct user input, but instead use a map or dictionary of
+          valid values and resolve them using a user supplied key.                                            
+                                                                                                              
+          For example, some database drivers do not allow parameterized queries for `>` or `<` comparison     
+          operators. In these cases, do not use a user supplied `>` or `<` value, but rather have the user    
+          supply a `gt` or `lt` value. The alphabetical values are then used to look up the `>` and `<` values
+          to be used in the construction of the dynamic query. The same goes for other queries where column or
+          table names are required but cannot be parameterized.                                               
+                                                                                                              
+          Example using `PreparedStatement` queries: ``` import sqlite3                                       
+                                                                                                              
+          # Create a new database (in memory) con = sqlite3.connect(":memory:") # Get a cursor from the       
+          connection cur = con.cursor() # Create a tuple of the value to be used in the parameterized query   
+          params = ('user-input',) # execute the statement, passing in the params for the value               
+          cur.execute("select name from sqlite_master where name = ?", params) # work with the result result =
+          cur.fetchall() ```                                                                                  
+                                                                                                              
+          For more information on SQL Injection see OWASP:                                                    
+          https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html            
+          Details: https://sg.run/xYry                                                                        
+                                                                                                              
+           27┆ cur.execute("SELECT * FROM products WHERE name LIKE '%{}%'".format(keyword))
+   
+    ❯❱ python.lang.security.audit.formatted-sql-query.formatted-sql-query
+          ❰❰ Blocking ❱❱
+          Detected possible formatted SQL query. Use parameterized queries instead.
+          Details: https://sg.run/EkWw                                             
+                                                                                   
+           27┆ cur.execute("SELECT * FROM products WHERE name LIKE '%{}%'".format(keyword))
+                                                                
+    /Users/chenglim.teo/code/semgrep-ci/src/unsanitized_input.py
+    ❯❱ gitlab.bandit.B404
+          ❰❰ Blocking ❱❱
+          Consider possible security implications associated with subprocess module.
+          Details: https://sg.run/lj3o                                              
+                                                                                    
+            2┆ import subprocess
+   
+     ❱ gitlab.bandit.B605
+          ❰❰ Blocking ❱❱
+          Starting a process with a shell; seems safe, but may be changed in the future, consider rewriting
+          without shell                                                                                    
+          Details: https://sg.run/NrlN                                                                     
+                                                                                                           
+            6┆ os.system("ping -c1 " + host)                          # cmd injection: os.system + concat
+   
+   ❯❯❱ gitlab.bandit.B602
+          ❰❰ Blocking ❱❱
+          Found `subprocess` function `call` with `shell=True`. This is dangerous because this call will spawn
+          the command using a shell process. Doing so propagates current shell settings and variables, which  
+          makes it much easier for a malicious actor to execute commands. Use `shell=False` instead.          
+          Details: https://sg.run/yzYA                                                                        
+                                                                                                              
+           10┆ subprocess.call(f"cat /data/{path}", shell=True)       # cmd injection: shell=True +
+               f-string                                                                            
+   
+   ❯❯❱ python.lang.security.audit.subprocess-shell-true.subprocess-shell-true
+          ❰❰ Blocking ❱❱
+          Found 'subprocess' function 'call' with 'shell=True'. This is dangerous because this call will spawn
+          the command using a shell process. Doing so propagates current shell settings and variables, which  
+          makes it much easier for a malicious actor to execute commands. Use 'shell=False' instead.          
+          Details: https://sg.run/J92w                                                                        
+                                                                                                              
+           ▶▶┆ Autofix ▶ False
+           10┆ subprocess.call(f"cat /data/{path}", shell=True)       # cmd injection: shell=True +
+               f-string                                                                            
+                                                          
+    /Users/chenglim.teo/code/semgrep-ci/src/weak_crypto.py
+    ❯❱ gitlab.bandit.B303-1
+          ❰❰ Blocking ❱❱
+          The application was found using an insecure or risky digest or signature algorithm. MD2, MD4,  MD5  
+          and SHA1 hash algorithms have been found to be vulnerable to producing collisions.                  
+                                                                                                              
+          This means that two different values, when hashed, can lead to the same hash value. If the          
+          application is trying to use these hash methods for storing passwords, then it is recommended to    
+          switch to a password hashing algorithm such as Argon2id or PBKDF2.                                  
+                                                                                                              
+          Note that the `Crypto` and `Cryptodome` Python packages are no longer recommended for new           
+          applications, instead consider using the [cryptography](https://cryptography.io/) package.          
+                                                                                                              
+          Example of creating a SHA-384 hash using the `cryptography` package: ``` from                       
+          cryptography.hazmat.primitives import hashes # Create a SHA384 digest digest =                      
+          hashes.Hash(hashes.SHA384()) # Update the digest with some initial data digest.update(b"some data to
+          hash") # Add more data to the digest digest.update(b"some more data") # Finalize the digest as bytes
+          result = digest.finalize() ```                                                                      
+                                                                                                              
+          For more information on secure password storage see OWASP: -                                        
+          https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html                    
+                                                                                                              
+          For more information on the cryptography module see: - https://cryptography.io/en/latest/           
+          Details: https://sg.run/nkkX                                                                        
+                                                                                                              
+            6┆ return hashlib.md5(password.encode()).hexdigest()  # weak-crypto: MD5 for passwords
+   
+     ❱ gitlab.bandit.B311
+          ❰❰ Blocking ❱❱
+          Depending on the context, generating weak random numbers may expose cryptographic functions, which  
+          rely on these numbers, to be exploitable. When generating numbers for sensitive values such as      
+          tokens, nonces, and cryptographic keys, it is recommended that the `secrets` module be used instead.
+                                                                                                              
+          Example using the secrets module: ``` import secrets                                                
+                                                                                                              
+          # Generate a secure random 64 byte array random_bytes = secrets.token_bytes(64) print(random_bytes) 
+                                                                                                              
+          # Generate a secure random 64 byte array as a hex string random_bytes_hex = secrets.token_hex(64)   
+                                                                                                              
+          # Generate a secure random 64 byte array base64 encoded for use in URLs random_string =             
+          secrets.token_urlsafe(64) ```                                                                       
+                                                                                                              
+          For more information on the `secrets` module see: - https://docs.python.org/3/library/secrets.html  
+          Details: https://sg.run/B4PR                                                                        
+                                                                                                              
+           10┆ return str(random.random())                        # weak-crypto: random is not
+               cryptographically secure                                                       
+
+[run-all] unsanitized-input.sh: FINDINGS DETECTED (exit 1)
+
+══════════════════════════════════════════════════
+ ▶  output-encoding.sh  (/Users/chenglim.teo/code/semgrep-ci/src/)
+
+══════════════════════════════════════════════════
+               
+               
+┌─────────────┐
+│ Scan Status │
+└─────────────┘
+  Scanning 9 files tracked by git with 35 Code rules:
+                                                                                                                        
+  Language   Rules   Files          Origin      Rules                                                                   
+ ──────────────────────────        ───────────────────                                                                  
+  python         8       6          Community      35                                                                   
+  ts            12       3                                                                                              
+                                                                                                                        
+                
+                
+┌──────────────┐
+│ Scan Summary │
+└──────────────┘
+✅ Scan completed successfully.
+ • Findings: 2 (2 blocking)
+ • Rules run: 20
+ • Targets scanned: 9
+ • Parsed lines: ~100.0%
+ • No ignore information available
+Ran 20 rules on 9 files: 2 findings.
+                   
+                   
+┌─────────────────┐
+│ 2 Code Findings │
+└─────────────────┘
+                                                              
+    /Users/chenglim.teo/code/semgrep-ci/src/output_encoding.ts
+    ❯❱ javascript.express.security.audit.xss.direct-response-write.direct-response-write
+          ❰❰ Blocking ❱❱
+          Detected directly writing to a Response object from user-defined input. This bypasses any HTML      
+          escaping and may expose your application to a Cross-Site-scripting (XSS) vulnerability. Instead, use
+          'resp.render()' to render safely escaped HTML.                                                      
+          Details: https://sg.run/vzGl                                                                        
+                                                                                                              
+            8┆ res.send(`<p>Results for: ${q}</p>`)
+   
+    ❯❱ javascript.express.security.injection.raw-html-format.raw-html-format
+          ❰❰ Blocking ❱❱
+          User data flows into the host portion of this manually-constructed HTML. This can introduce a Cross-
+          Site-Scripting (XSS) vulnerability if this comes from user-provided input. Consider using a         
+          sanitization library such as DOMPurify to sanitize the HTML within.                                 
+          Details: https://sg.run/5DO3                                                                        
+                                                                                                              
+            8┆ res.send(`<p>Results for: ${q}</p>`)
+
+[run-all] output-encoding.sh: FINDINGS DETECTED (exit 1)
+
+══════════════════════════════════════════════════
+ ▶  ai-agent-exec.sh  (/Users/chenglim.teo/code/semgrep-ci/src/)
+
+══════════════════════════════════════════════════
+               
+               
+┌─────────────┐
+│ Scan Status │
+└─────────────┘
+  Scanning 9 files tracked by git with 1 Code rule:
+  Scanning 6 files.
+                
+                
+┌──────────────┐
+│ Scan Summary │
+└──────────────┘
+✅ Scan completed successfully.
+ • Findings: 1 (1 blocking)
+ • Rules run: 1
+ • Targets scanned: 6
+ • Parsed lines: ~100.0%
+ • No ignore information available
+Ran 1 rule on 6 files: 1 finding.
+                  
+                  
+┌────────────────┐
+│ 1 Code Finding │
+└────────────────┘
+                                                       
+    /Users/chenglim.teo/code/semgrep-ci/src/ai_agent.py
+   ❯❯❱ semgrep.rules.eval-on-llm-response
+          ❰❰ Blocking ❱❱
+          LLM API response passed to eval() — OWASP LLM05 (Improper Output Handling). An adversarial prompt   
+          can execute arbitrary Python code. Fix: dispatch to a validated function allow-list; never eval() AI
+          output.                                                                                             
+                                                                                                              
+           11┆ eval(resp.choices[0].message.content)              # llm05: eval on LLM output
+
+[run-all] ai-agent-exec.sh: FINDINGS DETECTED (exit 1)
+
+══════════════════════════════════════════════════
+ ▶  secrets.sh  (/Users/chenglim.teo/code/semgrep-ci/src/)
+
+══════════════════════════════════════════════════
+               
+               
+┌─────────────┐
+│ Scan Status │
+└─────────────┘
+  Scanning 9 files tracked by git with 51 Code rules:
+                                                                                                                        
+  Language      Rules   Files          Origin      Rules                                                                
+ ─────────────────────────────        ───────────────────                                                               
+  <multilang>      36       9          Community      51                                                                
+  python            1       6                                                                                           
+  ts                5       3                                                                                           
+                                                                                                                        
+                
+                
+┌──────────────┐
+│ Scan Summary │
+└──────────────┘
+✅ Scan completed successfully.
+ • Findings: 3 (3 blocking)
+ • Rules run: 42
+ • Targets scanned: 9
+ • Parsed lines: ~100.0%
+ • No ignore information available
+Ran 42 rules on 9 files: 3 findings.
+                   
+                   
+┌─────────────────┐
+│ 3 Code Findings │
+└─────────────────┘
+                                                       
+    /Users/chenglim.teo/code/semgrep-ci/src/jwt_vuln.ts
+    ❯❱ javascript.jsonwebtoken.security.jwt-hardcode.hardcoded-jwt-secret
+          ❰❰ Blocking ❱❱
+          A hard-coded credential was detected. It is not recommended to store credentials in source-code, as
+          this risks secrets being leaked and used by either an internal or external malicious adversary. It 
+          is recommended to use environment variables to securely provide credentials or retrieve credentials
+          from a secure vault or HSM (Hardware Security Module).                                             
+          Details: https://sg.run/4xN9                                                                       
+                                                                                                             
+            7┆ return jwt.verify(token, '', { algorithms: [] })
+            ⋮┆----------------------------------------
+           12┆ return jwt.sign(payload, SECRET)
+                                                      
+    /Users/chenglim.teo/code/semgrep-ci/src/secrets.py
+    ❯❱ python.boto3.security.hardcoded-token.hardcoded-token
+          ❰❰ Blocking ❱❱
+          A hard-coded credential was detected. It is not recommended to store credentials in source-code, as
+          this risks secrets being leaked and used by either an internal or external malicious adversary. It 
+          is recommended to use environment variables to securely provide credentials or retrieve credentials
+          from a secure vault or HSM (Hardware Security Module).                                             
+          Details: https://sg.run/LwQ6                                                                       
+                                                                                                             
+            7┆ client = boto3.client(
+            8┆     "s3",
+            9┆     aws_access_key_id=AWS_ACCESS_KEY_ID,
+           10┆     aws_secret_access_key=AWS_SECRET_ACCESS_KEY,
+           11┆ )
+
+[run-all] secrets.sh: FINDINGS DETECTED (exit 1)
+
+══════════════════════════════════════════════════
+ ▶  weak-crypto.sh  (/Users/chenglim.teo/code/semgrep-ci/src/)
+
+══════════════════════════════════════════════════
+               
+               
+┌─────────────┐
+│ Scan Status │
+└─────────────┘
+  Scanning 9 files tracked by git with 90 Code rules:
+  Scanning 6 files with 90 python rules.
+                
+                
+┌──────────────┐
+│ Scan Summary │
+└──────────────┘
+✅ Scan completed successfully.
+ • Findings: 12 (12 blocking)
+ • Rules run: 90
+ • Targets scanned: 6
+ • Parsed lines: ~100.0%
+ • No ignore information available
+Ran 90 rules on 6 files: 12 findings.
+                    
+                    
+┌──────────────────┐
+│ 12 Code Findings │
+└──────────────────┘
+                                                       
+    /Users/chenglim.teo/code/semgrep-ci/src/ai_agent.py
+    ❯❱ gitlab.bandit.B307
+          ❰❰ Blocking ❱❱
+          The application was found calling the `eval` function with non-literal data. If the variable        
+          contains  user-controlled data, either partially or fully, an adversary could compromise the entire 
+          system by  executing arbitrary Python code.                                                         
+                                                                                                              
+          To remediate this issue, remove all calls to `eval` and consider alternative methods for executing  
+          the necessary business logic. There is almost no safe method of calling `eval` with user-supplied   
+          input.                                                                                              
+                                                                                                              
+          If the application only needs to convert strings into objects, consider using `json.loads`. In  some
+          cases `ast.literal_eval` is recommended, but this should be avoided as it can still suffer  from    
+          other issues such as the ability for malicious code to crash the python interpreter or application. 
+                                                                                                              
+          Example using `json.loads`` to load in arbitrary data to create data structures: ``` # User supplied
+          data as a blob of JSON user_supplied_data = """{"user": "test", "metadata": [1,2,3]}""" # Load the  
+          JSON user_object = json.loads(user_supplied_data) # Manually add protected properties _after_       
+          loading, never before user_object["is_admin"] = False # Work with the object ```                    
+          Details: https://sg.run/J3WP                                                                        
+                                                                                                              
+           11┆ eval(resp.choices[0].message.content)              # llm05: eval on LLM output
+   
+    ❯❱ python.lang.security.audit.eval-detected.eval-detected
+          ❰❰ Blocking ❱❱
+          Detected the use of eval(). eval() can be dangerous if used to evaluate dynamic content. If this 
+          content can be input from outside the program, this may be a code injection vulnerability. Ensure
+          evaluated content is not definable by external sources.                                          
+          Details: https://sg.run/ZvrD                                                                     
+                                                                                                           
+           11┆ eval(resp.choices[0].message.content)              # llm05: eval on LLM output
+                                                   
+    /Users/chenglim.teo/code/semgrep-ci/src/sqli.py
+    ❯❱ python.lang.security.audit.formatted-sql-query.formatted-sql-query
+          ❰❰ Blocking ❱❱
+          Detected possible formatted SQL query. Use parameterized queries instead.
+          Details: https://sg.run/EkWw                                             
+                                                                                   
+           13┆ cur.execute(f"SELECT * FROM users WHERE name = '{name}'")
+            ⋮┆----------------------------------------
+           20┆ cur.execute(f"SELECT * FROM users WHERE name = '{name}'")
+   
+    ❯❱ gitlab.bandit.B608
+          ❰❰ Blocking ❱❱
+          SQL Injection is a critical vulnerability that can lead to data or system compromise. By dynamically
+          generating SQL query strings, user input may be able to influence the logic of the SQL statement.   
+          This could lead to an adversary accessing information they should not have access to, or in some    
+          circumstances, being able to execute OS functionality or code.                                      
+                                                                                                              
+          Replace all dynamically generated SQL queries with parameterized queries. In situations where       
+          dynamic queries must be created, never use direct user input, but instead use a map or dictionary of
+          valid values and resolve them using a user supplied key.                                            
+                                                                                                              
+          For example, some database drivers do not allow parameterized queries for `>` or `<` comparison     
+          operators. In these cases, do not use a user supplied `>` or `<` value, but rather have the user    
+          supply a `gt` or `lt` value. The alphabetical values are then used to look up the `>` and `<` values
+          to be used in the construction of the dynamic query. The same goes for other queries where column or
+          table names are required but cannot be parameterized.                                               
+                                                                                                              
+          Example using `PreparedStatement` queries: ``` import sqlite3                                       
+                                                                                                              
+          # Create a new database (in memory) con = sqlite3.connect(":memory:") # Get a cursor from the       
+          connection cur = con.cursor() # Create a tuple of the value to be used in the parameterized query   
+          params = ('user-input',) # execute the statement, passing in the params for the value               
+          cur.execute("select name from sqlite_master where name = ?", params) # work with the result result =
+          cur.fetchall() ```                                                                                  
+                                                                                                              
+          For more information on SQL Injection see OWASP:                                                    
+          https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html            
+          Details: https://sg.run/xYry                                                                        
+                                                                                                              
+           27┆ cur.execute("SELECT * FROM products WHERE name LIKE '%{}%'".format(keyword))
+   
+    ❯❱ python.lang.security.audit.formatted-sql-query.formatted-sql-query
+          ❰❰ Blocking ❱❱
+          Detected possible formatted SQL query. Use parameterized queries instead.
+          Details: https://sg.run/EkWw                                             
+                                                                                   
+           27┆ cur.execute("SELECT * FROM products WHERE name LIKE '%{}%'".format(keyword))
+                                                                
+    /Users/chenglim.teo/code/semgrep-ci/src/unsanitized_input.py
+    ❯❱ gitlab.bandit.B404
+          ❰❰ Blocking ❱❱
+          Consider possible security implications associated with subprocess module.
+          Details: https://sg.run/lj3o                                              
+                                                                                    
+            2┆ import subprocess
+   
+     ❱ gitlab.bandit.B605
+          ❰❰ Blocking ❱❱
+          Starting a process with a shell; seems safe, but may be changed in the future, consider rewriting
+          without shell                                                                                    
+          Details: https://sg.run/NrlN                                                                     
+                                                                                                           
+            6┆ os.system("ping -c1 " + host)                          # cmd injection: os.system + concat
+   
+   ❯❯❱ gitlab.bandit.B602
+          ❰❰ Blocking ❱❱
+          Found `subprocess` function `call` with `shell=True`. This is dangerous because this call will spawn
+          the command using a shell process. Doing so propagates current shell settings and variables, which  
+          makes it much easier for a malicious actor to execute commands. Use `shell=False` instead.          
+          Details: https://sg.run/yzYA                                                                        
+                                                                                                              
+           10┆ subprocess.call(f"cat /data/{path}", shell=True)       # cmd injection: shell=True +
+               f-string                                                                            
+   
+   ❯❯❱ python.lang.security.audit.subprocess-shell-true.subprocess-shell-true
+          ❰❰ Blocking ❱❱
+          Found 'subprocess' function 'call' with 'shell=True'. This is dangerous because this call will spawn
+          the command using a shell process. Doing so propagates current shell settings and variables, which  
+          makes it much easier for a malicious actor to execute commands. Use 'shell=False' instead.          
+          Details: https://sg.run/J92w                                                                        
+                                                                                                              
+           ▶▶┆ Autofix ▶ False
+           10┆ subprocess.call(f"cat /data/{path}", shell=True)       # cmd injection: shell=True +
+               f-string                                                                            
+                                                          
+    /Users/chenglim.teo/code/semgrep-ci/src/weak_crypto.py
+    ❯❱ gitlab.bandit.B303-1
+          ❰❰ Blocking ❱❱
+          The application was found using an insecure or risky digest or signature algorithm. MD2, MD4,  MD5  
+          and SHA1 hash algorithms have been found to be vulnerable to producing collisions.                  
+                                                                                                              
+          This means that two different values, when hashed, can lead to the same hash value. If the          
+          application is trying to use these hash methods for storing passwords, then it is recommended to    
+          switch to a password hashing algorithm such as Argon2id or PBKDF2.                                  
+                                                                                                              
+          Note that the `Crypto` and `Cryptodome` Python packages are no longer recommended for new           
+          applications, instead consider using the [cryptography](https://cryptography.io/) package.          
+                                                                                                              
+          Example of creating a SHA-384 hash using the `cryptography` package: ``` from                       
+          cryptography.hazmat.primitives import hashes # Create a SHA384 digest digest =                      
+          hashes.Hash(hashes.SHA384()) # Update the digest with some initial data digest.update(b"some data to
+          hash") # Add more data to the digest digest.update(b"some more data") # Finalize the digest as bytes
+          result = digest.finalize() ```                                                                      
+                                                                                                              
+          For more information on secure password storage see OWASP: -                                        
+          https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html                    
+                                                                                                              
+          For more information on the cryptography module see: - https://cryptography.io/en/latest/           
+          Details: https://sg.run/nkkX                                                                        
+                                                                                                              
+            6┆ return hashlib.md5(password.encode()).hexdigest()  # weak-crypto: MD5 for passwords
+   
+     ❱ gitlab.bandit.B311
+          ❰❰ Blocking ❱❱
+          Depending on the context, generating weak random numbers may expose cryptographic functions, which  
+          rely on these numbers, to be exploitable. When generating numbers for sensitive values such as      
+          tokens, nonces, and cryptographic keys, it is recommended that the `secrets` module be used instead.
+                                                                                                              
+          Example using the secrets module: ``` import secrets                                                
+                                                                                                              
+          # Generate a secure random 64 byte array random_bytes = secrets.token_bytes(64) print(random_bytes) 
+                                                                                                              
+          # Generate a secure random 64 byte array as a hex string random_bytes_hex = secrets.token_hex(64)   
+                                                                                                              
+          # Generate a secure random 64 byte array base64 encoded for use in URLs random_string =             
+          secrets.token_urlsafe(64) ```                                                                       
+                                                                                                              
+          For more information on the `secrets` module see: - https://docs.python.org/3/library/secrets.html  
+          Details: https://sg.run/B4PR                                                                        
+                                                                                                              
+           10┆ return str(random.random())                        # weak-crypto: random is not
+               cryptographically secure                                                       
+
+[run-all] weak-crypto.sh: FINDINGS DETECTED (exit 1)
+
+══════════════════════════════════════════════════
+ ▶  jwt.sh  (/Users/chenglim.teo/code/semgrep-ci/src/)
+
+══════════════════════════════════════════════════
+               
+               
+┌─────────────┐
+│ Scan Status │
+└─────────────┘
+  Scanning 9 files tracked by git with 16 Code rules:
+                                                                                                                        
+  Language   Rules   Files          Origin      Rules                                                                   
+ ──────────────────────────        ───────────────────                                                                  
+  python         3       6          Community      16                                                                   
+  ts             6       3                                                                                              
+                                                                                                                        
+                
+                
+┌──────────────┐
+│ Scan Summary │
+└──────────────┘
+✅ Scan completed successfully.
+ • Findings: 2 (2 blocking)
+ • Rules run: 9
+ • Targets scanned: 9
+ • Parsed lines: ~100.0%
+ • No ignore information available
+Ran 9 rules on 9 files: 2 findings.
+                   
+                   
+┌─────────────────┐
+│ 2 Code Findings │
+└─────────────────┘
+                                                       
+    /Users/chenglim.teo/code/semgrep-ci/src/jwt_vuln.ts
+    ❯❱ javascript.jsonwebtoken.security.jwt-hardcode.hardcoded-jwt-secret
+          ❰❰ Blocking ❱❱
+          A hard-coded credential was detected. It is not recommended to store credentials in source-code, as
+          this risks secrets being leaked and used by either an internal or external malicious adversary. It 
+          is recommended to use environment variables to securely provide credentials or retrieve credentials
+          from a secure vault or HSM (Hardware Security Module).                                             
+          Details: https://sg.run/4xN9                                                                       
+                                                                                                             
+            7┆ return jwt.verify(token, '', { algorithms: [] })
+            ⋮┆----------------------------------------
+           12┆ return jwt.sign(payload, SECRET)
+
+[run-all] jwt.sh: FINDINGS DETECTED (exit 1)
+
+══════════════════════════════════════════════════
+ ▶  sensitive-logging.sh  (/Users/chenglim.teo/code/semgrep-ci/src/)
+
+══════════════════════════════════════════════════
+               
+               
+┌─────────────┐
+│ Scan Status │
+└─────────────┘
+  Scanning 9 files tracked by git with 90 Code rules:
+  Scanning 6 files with 90 python rules.
+                
+                
+┌──────────────┐
+│ Scan Summary │
+└──────────────┘
+✅ Scan completed successfully.
+ • Findings: 12 (12 blocking)
+ • Rules run: 90
+ • Targets scanned: 6
+ • Parsed lines: ~100.0%
+ • No ignore information available
+Ran 90 rules on 6 files: 12 findings.
+                    
+                    
+┌──────────────────┐
+│ 12 Code Findings │
+└──────────────────┘
+                                                       
+    /Users/chenglim.teo/code/semgrep-ci/src/ai_agent.py
+    ❯❱ gitlab.bandit.B307
+          ❰❰ Blocking ❱❱
+          The application was found calling the `eval` function with non-literal data. If the variable        
+          contains  user-controlled data, either partially or fully, an adversary could compromise the entire 
+          system by  executing arbitrary Python code.                                                         
+                                                                                                              
+          To remediate this issue, remove all calls to `eval` and consider alternative methods for executing  
+          the necessary business logic. There is almost no safe method of calling `eval` with user-supplied   
+          input.                                                                                              
+                                                                                                              
+          If the application only needs to convert strings into objects, consider using `json.loads`. In  some
+          cases `ast.literal_eval` is recommended, but this should be avoided as it can still suffer  from    
+          other issues such as the ability for malicious code to crash the python interpreter or application. 
+                                                                                                              
+          Example using `json.loads`` to load in arbitrary data to create data structures: ``` # User supplied
+          data as a blob of JSON user_supplied_data = """{"user": "test", "metadata": [1,2,3]}""" # Load the  
+          JSON user_object = json.loads(user_supplied_data) # Manually add protected properties _after_       
+          loading, never before user_object["is_admin"] = False # Work with the object ```                    
+          Details: https://sg.run/J3WP                                                                        
+                                                                                                              
+           11┆ eval(resp.choices[0].message.content)              # llm05: eval on LLM output
+   
+    ❯❱ python.lang.security.audit.eval-detected.eval-detected
+          ❰❰ Blocking ❱❱
+          Detected the use of eval(). eval() can be dangerous if used to evaluate dynamic content. If this 
+          content can be input from outside the program, this may be a code injection vulnerability. Ensure
+          evaluated content is not definable by external sources.                                          
+          Details: https://sg.run/ZvrD                                                                     
+                                                                                                           
+           11┆ eval(resp.choices[0].message.content)              # llm05: eval on LLM output
+                                                   
+    /Users/chenglim.teo/code/semgrep-ci/src/sqli.py
+    ❯❱ python.lang.security.audit.formatted-sql-query.formatted-sql-query
+          ❰❰ Blocking ❱❱
+          Detected possible formatted SQL query. Use parameterized queries instead.
+          Details: https://sg.run/EkWw                                             
+                                                                                   
+           13┆ cur.execute(f"SELECT * FROM users WHERE name = '{name}'")
+            ⋮┆----------------------------------------
+           20┆ cur.execute(f"SELECT * FROM users WHERE name = '{name}'")
+   
+    ❯❱ gitlab.bandit.B608
+          ❰❰ Blocking ❱❱
+          SQL Injection is a critical vulnerability that can lead to data or system compromise. By dynamically
+          generating SQL query strings, user input may be able to influence the logic of the SQL statement.   
+          This could lead to an adversary accessing information they should not have access to, or in some    
+          circumstances, being able to execute OS functionality or code.                                      
+                                                                                                              
+          Replace all dynamically generated SQL queries with parameterized queries. In situations where       
+          dynamic queries must be created, never use direct user input, but instead use a map or dictionary of
+          valid values and resolve them using a user supplied key.                                            
+                                                                                                              
+          For example, some database drivers do not allow parameterized queries for `>` or `<` comparison     
+          operators. In these cases, do not use a user supplied `>` or `<` value, but rather have the user    
+          supply a `gt` or `lt` value. The alphabetical values are then used to look up the `>` and `<` values
+          to be used in the construction of the dynamic query. The same goes for other queries where column or
+          table names are required but cannot be parameterized.                                               
+                                                                                                              
+          Example using `PreparedStatement` queries: ``` import sqlite3                                       
+                                                                                                              
+          # Create a new database (in memory) con = sqlite3.connect(":memory:") # Get a cursor from the       
+          connection cur = con.cursor() # Create a tuple of the value to be used in the parameterized query   
+          params = ('user-input',) # execute the statement, passing in the params for the value               
+          cur.execute("select name from sqlite_master where name = ?", params) # work with the result result =
+          cur.fetchall() ```                                                                                  
+                                                                                                              
+          For more information on SQL Injection see OWASP:                                                    
+          https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html            
+          Details: https://sg.run/xYry                                                                        
+                                                                                                              
+           27┆ cur.execute("SELECT * FROM products WHERE name LIKE '%{}%'".format(keyword))
+   
+    ❯❱ python.lang.security.audit.formatted-sql-query.formatted-sql-query
+          ❰❰ Blocking ❱❱
+          Detected possible formatted SQL query. Use parameterized queries instead.
+          Details: https://sg.run/EkWw                                             
+                                                                                   
+           27┆ cur.execute("SELECT * FROM products WHERE name LIKE '%{}%'".format(keyword))
+                                                                
+    /Users/chenglim.teo/code/semgrep-ci/src/unsanitized_input.py
+    ❯❱ gitlab.bandit.B404
+          ❰❰ Blocking ❱❱
+          Consider possible security implications associated with subprocess module.
+          Details: https://sg.run/lj3o                                              
+                                                                                    
+            2┆ import subprocess
+   
+     ❱ gitlab.bandit.B605
+          ❰❰ Blocking ❱❱
+          Starting a process with a shell; seems safe, but may be changed in the future, consider rewriting
+          without shell                                                                                    
+          Details: https://sg.run/NrlN                                                                     
+                                                                                                           
+            6┆ os.system("ping -c1 " + host)                          # cmd injection: os.system + concat
+   
+   ❯❯❱ gitlab.bandit.B602
+          ❰❰ Blocking ❱❱
+          Found `subprocess` function `call` with `shell=True`. This is dangerous because this call will spawn
+          the command using a shell process. Doing so propagates current shell settings and variables, which  
+          makes it much easier for a malicious actor to execute commands. Use `shell=False` instead.          
+          Details: https://sg.run/yzYA                                                                        
+                                                                                                              
+           10┆ subprocess.call(f"cat /data/{path}", shell=True)       # cmd injection: shell=True +
+               f-string                                                                            
+   
+   ❯❯❱ python.lang.security.audit.subprocess-shell-true.subprocess-shell-true
+          ❰❰ Blocking ❱❱
+          Found 'subprocess' function 'call' with 'shell=True'. This is dangerous because this call will spawn
+          the command using a shell process. Doing so propagates current shell settings and variables, which  
+          makes it much easier for a malicious actor to execute commands. Use 'shell=False' instead.          
+          Details: https://sg.run/J92w                                                                        
+                                                                                                              
+           ▶▶┆ Autofix ▶ False
+           10┆ subprocess.call(f"cat /data/{path}", shell=True)       # cmd injection: shell=True +
+               f-string                                                                            
+                                                          
+    /Users/chenglim.teo/code/semgrep-ci/src/weak_crypto.py
+    ❯❱ gitlab.bandit.B303-1
+          ❰❰ Blocking ❱❱
+          The application was found using an insecure or risky digest or signature algorithm. MD2, MD4,  MD5  
+          and SHA1 hash algorithms have been found to be vulnerable to producing collisions.                  
+                                                                                                              
+          This means that two different values, when hashed, can lead to the same hash value. If the          
+          application is trying to use these hash methods for storing passwords, then it is recommended to    
+          switch to a password hashing algorithm such as Argon2id or PBKDF2.                                  
+                                                                                                              
+          Note that the `Crypto` and `Cryptodome` Python packages are no longer recommended for new           
+          applications, instead consider using the [cryptography](https://cryptography.io/) package.          
+                                                                                                              
+          Example of creating a SHA-384 hash using the `cryptography` package: ``` from                       
+          cryptography.hazmat.primitives import hashes # Create a SHA384 digest digest =                      
+          hashes.Hash(hashes.SHA384()) # Update the digest with some initial data digest.update(b"some data to
+          hash") # Add more data to the digest digest.update(b"some more data") # Finalize the digest as bytes
+          result = digest.finalize() ```                                                                      
+                                                                                                              
+          For more information on secure password storage see OWASP: -                                        
+          https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html                    
+                                                                                                              
+          For more information on the cryptography module see: - https://cryptography.io/en/latest/           
+          Details: https://sg.run/nkkX                                                                        
+                                                                                                              
+            6┆ return hashlib.md5(password.encode()).hexdigest()  # weak-crypto: MD5 for passwords
+   
+     ❱ gitlab.bandit.B311
+          ❰❰ Blocking ❱❱
+          Depending on the context, generating weak random numbers may expose cryptographic functions, which  
+          rely on these numbers, to be exploitable. When generating numbers for sensitive values such as      
+          tokens, nonces, and cryptographic keys, it is recommended that the `secrets` module be used instead.
+                                                                                                              
+          Example using the secrets module: ``` import secrets                                                
+                                                                                                              
+          # Generate a secure random 64 byte array random_bytes = secrets.token_bytes(64) print(random_bytes) 
+                                                                                                              
+          # Generate a secure random 64 byte array as a hex string random_bytes_hex = secrets.token_hex(64)   
+                                                                                                              
+          # Generate a secure random 64 byte array base64 encoded for use in URLs random_string =             
+          secrets.token_urlsafe(64) ```                                                                       
+                                                                                                              
+          For more information on the `secrets` module see: - https://docs.python.org/3/library/secrets.html  
+          Details: https://sg.run/B4PR                                                                        
+                                                                                                              
+           10┆ return str(random.random())                        # weak-crypto: random is not
+               cryptographically secure                                                       
+
+[run-all] sensitive-logging.sh: FINDINGS DETECTED (exit 1)
+
+══════════════════════════════════════════════════
+
+ Security Gate Summary
+ ─────────────────────
+ Scans run    : 8
+ Skipped      : 0
+ With findings: 8
+
+ RESULT: FAILED — 8 scan(s) reported security findings.
+ Review the output above and fix before merging.
